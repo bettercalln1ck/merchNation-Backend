@@ -7,13 +7,13 @@ const Users = require('../models/userModel')
 
 const merchRouter = express.Router();
 var authenticate = require('../authenticate');
-const stripe = require("stripe")("sk_test_51IO7TIK1JmW0iRErJG70YmZ68knfrleuuuEJ7tyYEUpTZN15Z1wXRPbmLdDpWlf8TxgUWF9u7m2vqWJ390OzdQM100xY19tz2c");
+const stripe = require("stripe")(process.env.STRIPE_SECRET_KEY);
 const shortid = require('shortid');
 
 const Razorpay = require('razorpay')
 const razorpay = new Razorpay({
-    key_id: 'rzp_test_s6HVQD9M4O67YD',
-    key_secret: 'fJ1uvi5d41uNMBobhDJdNWes'
+    key_id: process.env.RAZORPAY_KEY_ID,
+    key_secret: process.env.RAZORPAY_SECRET
 })
 
 

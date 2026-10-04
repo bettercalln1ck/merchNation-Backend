@@ -125,8 +125,8 @@ orderRouter.route('/:orderId')
     try {
 
         var instance = new Razorpay({
-            key_id: 'rzp_test_8DyECyhlXZaLyx',
-            key_secret: 'C1C8w91aHLpeLuw3Qnt6MbjM'
+            key_id: process.env.RAZORPAY_KEY_ID,
+            key_secret: process.env.RAZORPAY_SECRET
           })
 
         const orderCheckout = await Orders.findById(req.params.orderId).session(session);

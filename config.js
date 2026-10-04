@@ -1,4 +1,5 @@
+require('dotenv').config();
 module.exports = {
-    'secretKey': '12345-67890-09876-54321',
-    'mongoUrl': 'mongodb+srv://admin:python6303@cluster0.wodzq.mongodb.net/merch?retryWrites=true&w=majority',
+    'secretKey': process.env.SECRET_KEY,
+    'mongoUrl': process.env.MONGO_URL,
 }
