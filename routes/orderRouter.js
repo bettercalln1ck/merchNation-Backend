@@ -93,7 +93,7 @@ orderRouter.post("/success", async (req, res) => {
         // Creating our own digest
         // The format should be like this:
         // digest = hmac_sha256(orderCreationId + "|" + razorpayPaymentId, secret);
-        const shasum = crypto.createHmac('sha256', 'C1C8w91aHLpeLuw3Qnt6MbjM');
+        const shasum = crypto.createHmac('sha256', process.env.RAZORPAY_SECRET);
 
         shasum.update(req.body.orderCreationId+"|"+ req.body.razorpayPaymentId);
 
